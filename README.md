@@ -41,7 +41,7 @@ How FoxReach handles your data: [Privacy Policy](https://www.foxreach.io/privacy
 In Claude Code:
 
 ```
-/plugin marketplace add foxreach/foxreach-claude-plugin
+/plugin marketplace add foxreach/claude-marketplace
 /plugin install foxreach@foxreach-marketplace
 ```
 
