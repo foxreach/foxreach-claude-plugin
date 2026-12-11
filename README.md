@@ -13,6 +13,19 @@ FoxReach is a cold email outreach platform for sales teams, founders and agencie
 
 The plugin runs no local code, hooks or scripts. Claude talks only to `https://api.foxreach.io/mcp`, operated by FoxReach. Requests carry the tool arguments Claude chooses (for example a campaign id or the text of a reply you approved) and your FoxReach sign-in token. Results come back from your FoxReach workspace. Tools that send email to your leads, start a campaign, delete or overwrite records, or spend lead finder, verification or AI credits are marked destructive, so Claude asks you before they run.
 
+## Opt-outs and anti-spam rules
+
+Every contact can opt out, and FoxReach enforces it on the server, whatever Claude is asked to do:
+
+- **Unsubscribe replies.** When a recipient replies asking to be removed ("unsubscribe", "remove me", and similar), FoxReach detects it and treats it as an opt-out. Claude can also mark a reply as an opt-out with `update_inbox_thread` (category `unsubscribe`).
+- **One-click unsubscribe.** Campaigns can carry the standard one-click unsubscribe headers (RFC 8058), so the recipient's mail client shows an Unsubscribe button. FoxReach turns them on for every campaign once a workspace sends 5,000 or more emails in 24 hours, as the Gmail and Yahoo bulk sender rules require.
+- **What an opt-out does.** The lead is marked unsubscribed, every queued email to them is cancelled in every campaign, and the address goes on the workspace block list, so deleting and re-importing the contact does not make it mailable again. Unsubscribed and blocked contacts are skipped at send time, on import and when leads are added to a campaign. No connector tool changes a lead back from unsubscribed.
+- **Bounces.** A hard bounce also cancels every queued email to that address.
+
+The outreach skill also tells Claude to put a plain opt-out line in every cold email it writes when the sequence does not have one, to say who is sending, to never answer an opt-out reply with more outreach, and to never remove an opt-out from the block list unless the user asks for that specific entry.
+
+You remain responsible for following the anti-spam and privacy laws that apply to you and your recipients (for example CAN-SPAM, GDPR and PECR, CASL), including a valid physical address where the law requires one.
+
 How FoxReach handles your data: [Privacy Policy](https://www.foxreach.io/privacy). Terms: [Terms of Service](https://www.foxreach.io/terms).
 
 ## Install

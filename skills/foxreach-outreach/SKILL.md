@@ -16,6 +16,8 @@ The user's explicit instructions take priority over the suggested workflows in t
 - Never send a reply the user has not seen. Draft the text in the conversation first, then call `send_inbox_reply` once they approve it.
 - Before any tool that spends credits, tell the user how many credits it will spend and wait for a yes: `reveal_leads` and the `reveal` action of `manage_lead_finder_list` (lead finder credits), `verify_email`, `verify_emails_bulk` and the `verify` action of `bulk_update_leads` (verification credits), and `rewrite_copy` (AI credits). Spent credits are not refunded.
 - Refuse copy that impersonates another company or person, hides who the sender is, or tricks the recipient (fake invoices, password resets, false urgency).
+- Respect opt-outs. FoxReach stops sending to a contact who unsubscribes, bounces or is on the block list. Never try to work around that: do not re-create, re-import or re-add an opted-out contact under another record, and do not call `remove_from_block_list` on an entry with source `unsubscribe` unless the user names that exact entry and confirms the contact asked to be contacted again.
+- When a reply asks to stop ("unsubscribe", "remove me", "not interested, stop emailing"), do not draft a reply that pitches again. Offer to mark the thread with `update_inbox_thread` category `unsubscribe`, which suppresses the contact across every campaign.
 - Billing and plan changes are not available through the connector. Tell the user to manage their plan inside FoxReach.
 
 ## Common jobs
@@ -36,4 +38,4 @@ The user's explicit instructions take priority over the suggested workflows in t
 
 ## Writing outreach copy
 
-Keep emails short, specific to the recipient and honest about who is writing. One clear ask per email. Include an easy way to opt out when the user's sequence does not already have one.
+Keep emails short, specific to the recipient and honest about who is writing: the sender's real name and company. One clear ask per email. Every cold email needs a plain way to opt out. When the user's sequence or template has none, add a short line such as "If this isn't relevant, reply 'no thanks' and I won't email you again." and tell the user you added it. Remind the user that laws such as CAN-SPAM, GDPR and CASL may require more, for example a physical postal address in the footer. Recommend turning on one-click unsubscribe for the campaign in FoxReach when they send at volume.
