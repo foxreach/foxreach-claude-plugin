@@ -6,14 +6,14 @@
   },
   "metadata": {
     "description": "Claude plugins for the FoxReach cold email outreach platform",
-    "version": "2.2.0"
+    "version": "2.3.0"
   },
   "plugins": [
     {
       "name": "foxreach",
       "source": "./",
       "description": "Run FoxReach cold email outreach from Claude: campaign results, inbox replies, leads, sequences, templates and sending accounts. Opt-outs are honored automatically: a contact who unsubscribes is stopped in every campaign and added to your block list.",
-      "version": "2.2.0",
+      "version": "2.3.0",
       "author": {
         "name": "FoxReach",
         "email": "support@foxreach.io",

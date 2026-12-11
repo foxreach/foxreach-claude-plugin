@@ -13,6 +13,14 @@ FoxReach is a cold email outreach platform for sales teams, founders and agencie
 
 The plugin runs no local code, hooks or scripts. Claude talks only to `https://api.foxreach.io/mcp`, operated by FoxReach. Requests carry the tool arguments Claude chooses (for example a campaign id or the text of a reply you approved) and your FoxReach sign-in token. Results come back from your FoxReach workspace. Tools that send email to your leads, start a campaign, delete or overwrite records, or spend lead finder, verification or AI credits are marked destructive, so Claude asks you before they run.
 
+## Where Lead Finder data comes from, and how to be removed
+
+The connector's Lead Finder tools (`search_people`, `reveal_leads` and related tools) return business contact details of named people.
+
+- **Source.** Lead Finder searches a licensed B2B database run by Icypeas (VLOUM SAS, Paris, France), which acts as an independent controller for it. Icypeas compiles it from public professional profiles, company websites, directories and third-party data providers, and generates or verifies work email addresses from company domains. Details: [Icypeas personal information notice](https://www.icypeas.com/legal/personal-information-notice).
+- **Legal basis.** Icypeas relies on legitimate interests (GDPR Article 6(1)(f)) for its database. Contacts that a FoxReach customer reveals or imports are held on that customer's behalf: the customer is the controller and needs its own lawful basis, usually legitimate interests for business-to-business outreach.
+- **How to be removed.** Anyone can opt out at [icypeas.com/opt-out](https://www.icypeas.com/opt-out) or by emailing dpo@icypeas.com, which removes them from Lead Finder results. Or email support@foxreach.io: we forward the request to Icypeas and add the address to the block list of every FoxReach workspace that holds it, so no FoxReach campaign emails it. Any campaign email can also be answered with an unsubscribe request (see below).
+
 ## Opt-outs and anti-spam rules
 
 Every contact can opt out, and FoxReach enforces it on the server, whatever Claude is asked to do:

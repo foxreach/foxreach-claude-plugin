@@ -1,7 +1,7 @@
 {
   "name": "foxreach",
   "displayName": "FoxReach",
-  "version": "2.2.0",
+  "version": "2.3.0",
   "description": "Run FoxReach cold email outreach from Claude: campaign results, inbox replies, leads, sequences, templates and sending accounts. Opt-outs are honored automatically: a contact who unsubscribes is stopped in every campaign and added to your block list.",
   "author": {
     "name": "FoxReach",
