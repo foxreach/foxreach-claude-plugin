@@ -47,6 +47,11 @@ In Claude Code:
 
 In Claude (claude.ai or Claude Desktop), you can add the same connector without the skill: open Settings > Connectors, add a custom connector with the URL `https://api.foxreach.io/mcp`, and sign in with your FoxReach account.
 
+## Feedback and errors
+
+- **Feedback.** Claude can offer to tell the FoxReach product team about a bug or an idea. It shows you the text and sends it only after you agree.
+- **Errors.** When a tool call fails, FoxReach counts the tool's name, the kind of error and your workspace, so the most common failures get fixed first. What you or Claude sent is not recorded in that count.
+
 ## Support
 
 Email support@foxreach.io or use [www.foxreach.io/contact](https://www.foxreach.io/contact). Documentation: [www.foxreach.io/docs](https://www.foxreach.io/docs).
